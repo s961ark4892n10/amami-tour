@@ -1,0 +1,1178 @@
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Meiryo", sans-serif;
+    background: #f4f9f9;
+    color: #333;
+    line-height: 1.7;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #dce7e7;
+    margin: 30px 0;
+}
+
+/* =========================
+   ヘッダー
+========================= */
+
+header {
+    background: #086b78;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* 大学の課題に関する注意書き */
+
+.notice {
+    background: #fff8e1;
+    color: #795b20;
+    border-bottom: 1px solid #e6d5a8;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+}
+
+/* =========================
+   メインビジュアル
+========================= */
+
+.hero {
+    min-height: 420px;
+    background-color: #168eaa;
+    background-image: linear-gradient(
+        135deg,
+      #075985 0%,
+      #0891b2 45%,
+      #0d9488 100%
+    );
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero .button {
+    margin: 5px;
+}
+
+/* =========================
+   メインコンテンツ
+========================= */
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+main section {
+    margin: 50px 0;
+    scroll-margin-top: 20px;
+}
+
+h2 {
+    color: #086b78;
+    border-left: 6px solid #20a88c;
+    padding-left: 12px;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   ボタン
+========================= */
+
+.button,
+button {
+    display: inline-block;
+    background: #087f73;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.button:hover,
+button:hover {
+    background: #056259;
+}
+
+button:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+/* =========================
+   現在の天気
+========================= */
+
+.weather-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.weather-details div {
+    background: #e9f6fa;
+    border-radius: 10px;
+    padding: 20px 10px;
+}
+
+.weather-details h3 {
+    color: #086b78;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.note {
+    color: #666;
+    font-size: 12px;
+}
+
+/* =========================
+   6時間の天気予報
+========================= */
+
+.forecast-container {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(90px, 1fr));
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.forecast-card {
+    background: #edf7fa;
+    border-radius: 10px;
+    padding: 15px 8px;
+    text-align: center;
+}
+
+.forecast-card p {
+    margin: 6px 0;
+}
+
+.forecast-time {
+    font-weight: bold;
+    color: #086b78;
+}
+
+.forecast-icon {
+    font-size: 32px;
+}
+
+.forecast-name {
+    font-size: 12px;
+}
+
+.forecast-temp {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.forecast-rain {
+    color: #287eb5;
+    font-size: 14px;
+}
+
+/* =========================
+   降水確率グラフ
+========================= */
+
+.graph-scroll {
+    overflow-x: auto;
+}
+
+.rain-chart {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    min-width: 340px;
+    padding: 20px 10px;
+    background: #f7fbfc;
+    border-radius: 10px;
+}
+
+.chart-column {
+    text-align: center;
+    min-width: 0;
+}
+
+.bar-track {
+    height: 160px;
+    background: #e4eff4;
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.bar {
+    width: 100%;
+    background: #49a9db;
+    border-radius: 5px 5px 0 0;
+    transition: height 0.5s;
+}
+
+.bar-medium {
+    background: #e7b34a;
+}
+
+.bar-high {
+    background: #d87551;
+}
+
+.bar-value {
+    font-weight: bold;
+    color: #086b78;
+    margin: 5px 0;
+}
+
+.bar-label {
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+/* 天気のまとめ */
+
+.weather-summary {
+    background: #edf7f3;
+    border-left: 5px solid #20a88c;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin-top: 20px;
+}
+
+#max-rain {
+    color: #086b78;
+    font-size: 24px;
+}
+
+#weather-advice {
+    font-weight: bold;
+}
+
+/* =========================
+   検索欄
+========================= */
+
+.search-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input,
+select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* =========================
+   カード
+========================= */
+
+.card-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+}
+
+.card,
+.panel {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.card h3 {
+    color: #086b78;
+}
+
+.card-icon {
+    font-size: 40px;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* =========================
+   観光プラン
+========================= */
+
+#plan-result {
+    margin-top: 25px;
+}
+
+.plan-summary {
+    background: #edf7f3;
+    border-left: 5px solid #20a88c;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.plan-card {
+    padding: 18px 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border-left: 5px solid;
+}
+
+.plan-card h3 {
+    margin-top: 0;
+}
+
+.plan-card p {
+    margin: 8px 0;
+}
+
+.plan-outdoor {
+    background: #eaf7ec;
+    border-color: #43a65b;
+}
+
+.plan-mixed {
+    background: #fff8e5;
+    border-color: #e4b34b;
+}
+
+.plan-indoor {
+    background: #eaf3ff;
+    border-color: #4c8ed9;
+}
+
+.plan-danger {
+    background: #fff0ed;
+    border-color: #d75c45;
+}
+
+.plan-unknown {
+    background: #f1f1f1;
+    border-color: #999;
+}
+
+.plan-time {
+    font-weight: bold;
+    color: #555;
+    font-size: 14px;
+}
+
+.alternative-plan {
+    background: #f4f7f7;
+    border: 1px solid #dce7e7;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+/* =========================
+   フッター
+========================= */
+
+footer {
+    background: #07545f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+.footer-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* =========================
+   スマートフォン対応
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        min-height: 320px;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-box,
+    .panel {
+        padding: 18px;
+    }
+
+    .search-area {
+        flex-direction: column;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .forecast-container {
+        grid-template-columns: repeat(6, 100px);
+    }
+
+}
+
+
+/* =====================================
+   観光スポット検索機能
+===================================== */
+
+.filter-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+    margin-bottom: 20px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.filter-item label {
+    color: #086b78;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.filter-item select {
+    width: 100%;
+    background: white;
+}
+
+#spot-count {
+    color: #086b78;
+    font-weight: bold;
+}
+
+/* 観光スポットカード */
+
+.spot-card {
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+}
+
+.spot-image {
+    position: relative;
+    height: 180px;
+    background: linear-gradient(
+        135deg,
+        #d9f0f5,
+        #d8f1e4
+    );
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.spot-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.spot-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spot-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 15px;
+}
+
+.area-tag,
+.indoor-tag,
+.outdoor-tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.area-tag {
+    background: #e4eeee;
+    color: #086b78;
+}
+
+.indoor-tag {
+    background: #e3efff;
+    color: #245eaa;
+}
+
+.outdoor-tag {
+    background: #e4f5e7;
+    color: #26783c;
+}
+
+.spot-card h3 {
+    margin: 12px 0 5px;
+}
+
+.spot-category {
+    color: #087f73;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.spot-address {
+    font-size: 13px;
+    color: #666;
+}
+
+.spot-distance {
+    font-size: 14px;
+    color: #086b78;
+    font-weight: bold;
+}
+
+.spot-card .button {
+    margin-top: auto;
+    text-align: center;
+}
+
+.no-results {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* タブレット対応 */
+
+@media (max-width: 900px) {
+    .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+    .filter-panel {
+        padding: 15px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   観光マップ
+===================================== */
+
+#tourism-map {
+    width: 100%;
+    height: 500px;
+    border: 1px solid #cddddd;
+    border-radius: 12px;
+    background: #e5eeee;
+    z-index: 0;
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: #f4f9f9;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.map-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#map-status {
+    color: #086b78;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.map-popup {
+    min-width: 180px;
+    max-width: 250px;
+}
+
+.map-popup h3 {
+    color: #086b78;
+    margin: 5px 0 10px;
+    font-size: 17px;
+}
+
+.map-popup p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.map-popup a {
+    color: #087f73;
+    font-weight: bold;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    #tourism-map {
+        height: 350px;
+    }
+
+    .map-legend {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .map-buttons button {
+        flex: 1;
+    }
+
+}
+
+
+/* =====================================
+   天候・現在地連動型観光プラン
+===================================== */
+
+.recommendation-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.recommendation-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px;
+    margin: 12px 0;
+    background: white;
+    border: 1px solid #dce8e8;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px #00000008;
+}
+
+.recommendation-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    font-size: 35px;
+    background: #eaf5f3;
+    border-radius: 10px;
+}
+
+.recommendation-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.recommendation-content h4 {
+    color: #086b78;
+    font-size: 18px;
+    margin: 6px 0 8px;
+}
+
+.recommendation-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 5px 0;
+}
+
+.recommendation-type {
+    display: inline-block;
+    color: #087f73;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.recommendation-distance {
+    color: #086b78;
+    font-weight: bold;
+}
+
+.recommendation-content a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #087f73;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.safety-message {
+    background: #fff0f0;
+    color: #a52222;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+
+    .recommendation-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .recommendation-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+    }
+
+    .recommendation-content h4 {
+        font-size: 16px;
+    }
+
+}
+
+
+/* =====================================
+   観光スポット公式サイトへのリンク
+===================================== */
+
+.official-link {
+    color: #086b78;
+    font-weight: bold;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.official-link:hover {
+    color: #159b87;
+    text-decoration: underline;
+}
+
+.spot-card h3 .official-link:hover,
+.recommendation-card h4 .official-link:hover {
+    text-decoration: underline;
+}
+
+/* 公式サイトボタン */
+
+.spot-card .official-button {
+    display: block;
+    text-align: center;
+    background: #1677a0;
+    color: white;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.spot-card .official-button:hover {
+    background: #105c7d;
+}
+
+/* 観光プラン内のリンク */
+
+.recommendation-content > .official-link {
+    display: inline-block;
+    margin-right: 15px;
+    margin-top: 10px;
+}
+
+/* キーボード操作への対応 */
+
+.official-link:focus-visible,
+.official-button:focus-visible {
+    outline: 3px solid #e5a329;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   観光スポットのボタン配置を統一
+===================================== */
+
+.spot-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.spot-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.spot-card .spot-buttons .button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.spot-card .spot-buttons .official-button {
+    background: #1677a0;
+    color: white;
+}
+
+.spot-card .spot-buttons .official-button:hover {
+    background: #105c7d;
+}
+
+
+/* =====================================
+   交通情報ページ
+===================================== */
+
+.transport-hero {
+    min-height: 280px;
+    padding: 60px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #086b78,
+        #219ebc
+    );
+}
+
+.transport-hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.transport-hero p {
+    line-height: 1.8;
+}
+
+.transport-navigation,
+.transport-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.transport-navigation .button {
+    background: white;
+    color: #086b78;
+}
+
+.transport-navigation .button:hover {
+    background: #e3f4f4;
+}
+
+.transport-links {
+    justify-content: flex-start;
+}
+
+.transport-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    background: linear-gradient(
+        135deg,
+        #e0f2fe,
+        #cce8ee
+    );
+    font-size: 48px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.transport-route {
+    color: #1677a0;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#bus-count,
+#bus-map-status,
+#transport-location-result {
+    color: #086b78;
+    font-weight: bold;
+}
+
+#bus-map {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    border: 1px solid #cddddd;
+    background: #e5eeee;
+    z-index: 0;
+}
+
+/* 時刻表 */
+
+#route-select {
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+#timetable-result {
+    margin-top: 20px;
+}
+
+.timetable-scroll {
+    overflow-x: auto;
+}
+
+.transport-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.transport-table th {
+    background: #086b78;
+    color: white;
+    padding: 12px;
+    border: 1px solid #d5e5e5;
+}
+
+.transport-table td {
+    padding: 12px;
+    border: 1px solid #d5e5e5;
+}
+
+.transport-table tr:nth-child(even) {
+    background: #f0f8f8;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    .transport-hero {
+        padding: 40px 15px;
+    }
+
+    .transport-hero h1 {
+        font-size: 25px;
+    }
+
+    #bus-map {
+        height: 350px;
+    }
+
+    .transport-links .button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .transport-table th,
+    .transport-table td {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+}
+
+
+/* =====================================
+   レンタカー情報
+===================================== */
+
+.rental-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    font-size: 48px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: linear-gradient(
+        135deg,
+        #fff1db,
+        #ffe0b2
+    );
+}
+
+.rental-details {
+    background: #f4f9f9;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0;
+}
+
+.rental-details p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.rental-phone {
+    color: #086b78;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.rental-phone:hover {
+    text-decoration: underline;
+}
+
+#rental-count,
+#rental-map-status {
+    color: #086b78;
+    font-weight: bold;
+}
+
+
+
+@media (max-width: 600px) {
+
+
+    .rental-details p {
+        font-size: 13px;
+    }
+
+}
+
+/* 写真を使用しない観光カードのデザイン */
+
+.spot-image {
+    height: 120px;
+    background: linear-gradient(
+        135deg,
+        #e0f2fe,
+        #ccfbf1
+    );
+}
+
+.spot-placeholder {
+    font-size: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}

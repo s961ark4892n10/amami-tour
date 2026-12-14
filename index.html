@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奄美市観光ナビ</title>
+    <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer></script>
+    <script src="script.js" defer></script>
+    <script src="spots.js" defer></script>
+    <script src="map.js" defer></script>
+    <script src="plan.js" defer></script>
+    <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">奄美市観光ナビ</div>
+
+        <nav>
+            <a href="#home">ホーム</a>
+            <a href="#weather">天気情報</a>
+            <a href="#spots">観光スポット</a>
+            <a href="#location">現在地</a>
+            <a href="#plan">観光プラン</a>
+            <a href="transport.html">交通情報</a>
+            <a href="#map-section">観光マップ</a>
+        </nav>
+    </header>
+
+    <!-- 大学の課題に関する注意書き -->
+    <div class="notice">
+        本サイトは大学の授業課題として制作したものであり、
+        奄美市の公式観光サイトではありません。
+    </div>
+
+    <!-- メインビジュアル -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>奄美の魅力を見つけよう</h1>
+            <p>天気や現在地に合わせて、奄美市の観光を楽しもう。</p>
+            <a href="#spots" class="button">観光スポットを探す</a>
+            <a href="#plan" class="button">観光プランを確認する</a>
+        </div>
+    </section>
+
+    <main>
+
+        <!-- 天気情報 -->
+        <section id="weather">
+
+            <h2>奄美市の天気情報</h2>
+
+            <div class="weather-box">
+
+                <p id="weather-status">
+                    天気情報を取得しています...
+                </p>
+
+                <div class="weather-details">
+
+                    <div>
+                        <p>現在の天気</p>
+                        <h3 id="weather-text">--</h3>
+                    </div>
+
+                    <div>
+                        <p>現在の気温</p>
+                        <h3 id="temperature">-- ℃</h3>
+                    </div>
+
+                    <div>
+                        <p>現在時刻帯の降水確率</p>
+                        <h3 id="rain">-- %</h3>
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    気象情報の対象地点：奄美市名瀬周辺
+                </p>
+
+                <button id="refresh-weather">
+                    天気情報を更新する
+                </button>
+
+                <hr>
+
+                <!-- 6時間予報 -->
+                <h3>今後6時間の天気予報</h3>
+
+                <div id="forecast-list" class="forecast-container">
+                    天気予報を取得しています...
+                </div>
+
+                <!-- 降水確率グラフ -->
+                <h3>降水確率の推移</h3>
+
+                <div class="graph-scroll">
+                    <div id="rain-chart" class="rain-chart"></div>
+                </div>
+
+                <div class="weather-summary">
+
+                    <p>
+                        今後6時間の最大降水確率：
+                        <strong id="max-rain">-- %</strong>
+                    </p>
+
+                    <p id="weather-advice">
+                        天候の変化を確認しています...
+                    </p>
+
+                </div>
+
+                <p class="note">
+                    気象データ：
+                    <a href="https://open-meteo.com/"
+                       target="_blank" rel="noopener">
+                        Open-Meteo
+                    </a>
+                </p>
+
+                <p class="note">
+                    気象情報は予測値を含みます。
+                    最新の警報・注意報については
+                    <a href="https://www.jma.go.jp/"
+                       target="_blank" rel="noopener">
+                        気象庁
+                    </a>
+                    をご確認ください。
+                </p>
+
+            </div>
+
+        </section>
+
+        
+<!-- 観光スポット -->
+<section id="spots">
+
+    <h2>観光スポット</h2>
+
+    <p>
+        奄美市内の観光スポットを、
+        地区やジャンル、天候に合わせて検索できます。
+    </p>
+
+    <div class="filter-panel">
+
+        <div class="search-area">
+
+            <input type="search"
+                   id="search"
+                   aria-label="観光スポットの検索"
+                   placeholder="観光地名・所在地・特徴を入力">
+
+        </div>
+
+        <div class="filter-grid">
+
+            <div class="filter-item">
+
+                <label for="category">ジャンル</label>
+
+                <select id="category">
+
+                    <option value="all">すべてのジャンル</option>
+                    <option value="nature">自然・景勝地</option>
+                    <option value="beach">海・ビーチ</option>
+                    <option value="indoor">屋内施設</option>
+                    <option value="culture">歴史・文化</option>
+
+                </select>
+
+            </div>
+
+            <div class="filter-item">
+
+                <label for="area-filter">地区</label>
+
+                <select id="area-filter">
+
+                    <option value="all">すべての地区</option>
+                    <option value="名瀬">名瀬地区</option>
+                    <option value="笠利">笠利地区</option>
+                    <option value="住用">住用地区</option>
+
+                </select>
+
+            </div>
+
+            <div class="filter-item">
+
+                <label for="weather-filter">観光タイプ</label>
+
+                <select id="weather-filter">
+
+                    <option value="all">すべてのタイプ</option>
+                    <option value="outdoor">屋外観光</option>
+                    <option value="indoor">屋内・雨天時の候補</option>
+
+                </select>
+
+            </div>
+
+            <div class="filter-item">
+
+                <label for="sort-filter">並べ替え</label>
+
+                <select id="sort-filter">
+
+                    <option value="default">標準</option>
+                    <option value="distance" disabled>
+                        現在地から近い順
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button id="reset-filter">
+            検索条件をリセット
+        </button>
+
+    </div>
+
+    <p id="spot-count"></p>
+
+    <div id="spot-list" class="card-container"></div>
+
+    <p class="note">
+        参考情報：
+        <a href="https://www.city.amami.lg.jp/kanko/kanko/kanko/guidemap/"
+           target="_blank" rel="noopener noreferrer">
+            奄美市公式観光ガイド
+        </a>
+    </p>
+
+    <p class="note">
+        ※ 掲載施設には入館料や体験料金が必要な場合があります。
+        営業時間・休館日・利用料金などは公式情報をご確認ください。
+    </p>
+
+</section>
+
+    
+<!-- 観光マップ -->
+<section id="map-section">
+
+    <h2>奄美市観光マップ</h2>
+
+    <div class="panel">
+
+        <p>
+            奄美市内の観光スポットを地図上で確認できます。
+            マーカーをクリックすると詳細が表示されます。
+        </p>
+
+        <div class="map-legend">
+            <span>🟢 屋外観光</span>
+            <span>🔵 屋内観光</span>
+            <span>🔴 現在地</span>
+        </div>
+
+        <div class="map-buttons">
+
+            <button id="show-all-map">
+                観光地全体を表示
+            </button>
+
+            <button id="show-current-map">
+                現在地を表示
+            </button>
+
+        </div>
+
+        <p id="map-status" aria-live="polite">
+            地図を読み込んでいます...
+        </p>
+
+        <div id="tourism-map"></div>
+
+        <p class="note">
+            ※ 地図上の位置は目安です。
+            距離は道路に沿った移動距離ではなく直線距離です。
+        </p>
+
+    </div>
+
+</section>
+
+
+        <!-- 現在地 -->
+        <section id="location">
+
+            <h2>現在地情報</h2>
+
+            <div class="panel">
+
+                <p>
+                    現在地を取得して周辺の観光に役立てましょう。
+                </p>
+
+                <button id="location-button">
+                    現在地を取得する
+                </button>
+
+                <p id="location-result"></p>
+
+            </div>
+
+        </section>
+
+        
+ <!-- 観光プラン -->
+<section id="plan">
+
+    <h2>おすすめ観光プラン</h2>
+
+    <div class="panel">
+
+        <p>
+            現在の天気と今後6時間の天気予報をもとに、
+            天候の変化に対応した観光プランを提案します。
+        </p>
+
+        <button id="plan-button">
+            おすすめプランを表示
+        </button>
+
+        <div id="plan-result"></div>
+
+        <p class="note">
+            ※ 観光プランは本サイト独自の判定基準による提案です。
+            実際の天候や施設の営業状況をご確認ください。
+        </p>
+
+    </div>
+
+</section>
+
+
+        <!-- 交通情報 -->
+        <section id="transport">
+
+            <h2>交通情報</h2>
+
+            <div class="card-container">
+
+                <article class="card">
+
+                    <span class="card-icon">🚌</span>
+
+                    <h3>バス情報</h3>
+
+                    <p>
+                        主要バス停の位置や簡易時刻表を確認できます。
+                    </p>
+
+                    <a href="transport.html#bus" class="button">
+                        バス情報を見る
+                    </a>
+
+                </article>
+
+                <article class="card">
+
+                    <span class="card-icon">🚗</span>
+
+                    <h3>レンタカー情報</h3>
+
+                    <p>
+                        名瀬地区や奄美空港周辺など、
+                        奄美市内のレンタカー会社を探せます。
+                    </p>
+
+                    <a href="transport.html#rentalcar" class="button">
+                        レンタカー情報を見る
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p class="footer-title">奄美市観光ナビ</p>
+
+        <p>
+            本サイトは大学の授業課題として制作した非公式サイトです。
+        </p>
+
+        <p>
+            奄美市および各掲載施設の公式サイトではありません。
+        </p>
+
+        <p>
+           掲載情報は変更される場合があります。
+           施設の営業時間、交通機関の運行状況などは、
+           各公式サイトで最新の情報をご確認ください。
+        </p>
+
+        <p>
+           気象情報：
+           <a href="https://open-meteo.com/"
+           target="_blank"
+           rel="noopener noreferrer">Open-Meteo</a>
+    
+           地図情報：
+           <a href="https://www.openstreetmap.org/copyright"
+           target="_blank"
+           rel="noopener noreferrer">© OpenStreetMap contributors</a>
+        </p>
+
+    </footer>
+
+</body>
+</html>

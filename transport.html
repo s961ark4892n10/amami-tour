@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>交通情報 | 奄美市観光ナビ</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            defer></script>
+
+    <script src="transport.js" defer></script>
+    <script src="rentalcar.js" defer></script>
+
+    <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌴%3C/text%3E%3C/svg%3E">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">奄美市観光ナビ</div>
+
+        <nav>
+
+            <a href="index.html">ホーム</a>
+
+            <a href="index.html#weather">天気情報</a>
+
+            <a href="index.html#spots">観光スポット</a>
+
+            <a href="index.html#plan">観光プラン</a>
+
+            <a href="#bus">バス情報</a>
+
+            <a href="#rentalcar">レンタカー</a>
+
+        </nav>
+
+    </header>
+
+
+    <div class="notice">
+
+        本サイトは大学の授業課題として制作したものであり、
+        奄美市の公式観光サイトではありません。
+
+    </div>
+
+
+    <!-- 交通情報のメイン画像 -->
+
+    <section class="transport-hero">
+
+        <h1>奄美の旅をもっと便利に</h1>
+
+        <p>
+            バスやレンタカーを活用して、
+            奄美市の観光を楽しみましょう。
+        </p>
+
+        <div class="transport-navigation">
+
+            <a href="#bus" class="button">
+                🚌 バス情報
+            </a>
+
+            <a href="#rentalcar" class="button">
+                🚗 レンタカー情報
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <main>
+
+        <!-- 現在地取得 -->
+
+        <section id="transport-location">
+
+            <h2>📍 現在地から交通機関を探す</h2>
+
+            <div class="panel">
+
+                <p>
+                    現在地を取得すると、バス停などへの
+                    直線距離を確認できます。
+                </p>
+
+                <button id="transport-location-button">
+                    現在地を取得する
+                </button>
+
+                <p id="transport-location-result">
+                    現在地は取得されていません。
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- バス情報 -->
+
+        <section id="bus">
+
+            <h2>🚌 バス情報</h2>
+
+            <div class="panel">
+
+                <h3>しまバス</h3>
+
+                <p>
+                    奄美市内では、しまバスが路線バスを運行しています。
+                    空港や市街地、住用方面への移動に利用できます。
+                </p>
+
+                <p>
+                    お問い合わせ：
+                    <a href="tel:0997520509">
+                        0997-52-0509
+                    </a>
+                </p>
+
+                <div class="transport-links">
+
+                    <a href="https://shimabus.co.jp/"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        しまバス公式サイト ↗
+
+                    </a>
+
+                    <a href="https://shimabus.co.jp/rosen/suburban-line-new/"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        公式時刻表・路線図 ↗
+
+                    </a>
+
+
+                    <a href="https://shimabus.busplus.jp/"
+                        class="button"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        バスの時刻・運行情報を確認する ↗
+
+                    </a>
+
+                    <a href="https://shimabus.co.jp/info/4381/"
+                        class="button"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        ダイヤ改正のお知らせ ↗
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+            <h3>主要バス停を探す</h3>
+
+            <div class="filter-panel">
+
+                <div class="search-area">
+
+                    <input type="search"
+                           id="bus-search"
+                           placeholder="バス停名・地区・路線を検索"
+                           aria-label="バス停検索">
+
+                </div>
+
+                <div class="filter-grid">
+
+                    <div class="filter-item">
+
+                        <label for="bus-area">
+                            地区
+                        </label>
+
+                        <select id="bus-area">
+
+                            <option value="all">すべて</option>
+
+                            <option value="名瀬">名瀬地区</option>
+
+                            <option value="笠利">笠利地区</option>
+
+                            <option value="住用">住用地区</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-item">
+
+                        <label for="bus-sort">
+                            並べ替え
+                        </label>
+
+                        <select id="bus-sort">
+
+                            <option value="default">登録順</option>
+
+                            <option value="distance" disabled>
+                                現在地から近い順
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-item">
+
+                        <button id="bus-reset">
+                            検索条件をリセット
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="bus-count"></p>
+
+            <div id="bus-list" class="card-container"></div>
+
+        </section>
+
+
+        <!-- バス停マップ -->
+
+        <section id="bus-map-section">
+
+            <h2>🗺️ バス停マップ</h2>
+
+            <div class="panel">
+
+                <div class="map-legend">
+
+                    <span>🔵 バス停</span>
+
+                    <span>🔴 現在地</span>
+
+                </div>
+
+                <div class="map-buttons">
+
+                    <button id="show-all-bus">
+                        バス停全体を表示
+                    </button>
+
+                    <button id="show-bus-location">
+                        現在地を表示
+                    </button>
+
+                </div>
+
+                <p id="bus-map-status">
+                    地図を読み込んでいます...
+                </p>
+
+                <div id="bus-map"></div>
+
+                <p class="note">
+
+                    ※ 地図上のマーカーはバス停周辺の概略位置です。
+                    距離は概略位置までの直線距離を示しています。
+                    座標未登録のバス停は地図に表示されません。
+                    正確な乗り場は公式路線図などでご確認ください。
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 簡易時刻表 -->
+
+        <section id="timetable">
+
+            <h2>🕒 簡易時刻表・路線案内</h2>
+
+            <div class="panel">
+
+                <label for="route-select">
+                    利用する路線を選択してください。
+                </label>
+
+                <select id="route-select">
+
+                    <option value="airport">
+                        奄美空港 ～ 名瀬市街地
+                    </option>
+
+                    <option value="sumiyo">
+                        名瀬市街地 ～ 住用方面
+                    </option>
+
+                    <option value="koniya">
+                        名瀬市街地 ～ 古仁屋方面
+                    </option>
+
+                </select>
+
+                <div id="timetable-result"></div>
+
+                <p class="note">
+
+                   ※ 簡易時刻表は一部の路線・便のみ掲載しています。
+                   リアルタイムの運行情報ではありません。
+                   最新の発車時刻や運行状況は、
+                   必ず交通事業者の公式サイトをご確認ください。
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        
+        <!-- レンタカー情報 -->
+
+        <section id="rentalcar">
+
+            <h2>🚗 レンタカー情報</h2>
+
+            <div class="panel">
+
+            <p>
+                奄美市内のレンタカー会社を検索できます。
+                観光地への移動や島内観光にご活用ください。
+            </p>
+
+            <p class="note">
+                料金・空車状況・営業時間・送迎サービスなどは、
+                各レンタカー会社の公式サイトをご確認ください。
+            </p>
+
+                <div class="transport-links">
+
+                    <a href="https://amami-airport.co.jp/access/car"
+                    class="button"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    奄美空港公式レンタカー一覧 ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        <h3>レンタカー会社を探す</h3>
+
+            <div class="filter-panel">
+
+                <div class="search-area">
+
+                <input type="search"
+                    id="rental-search"
+                    placeholder="会社名・店舗名・所在地を検索"
+                    aria-label="レンタカー会社検索">
+
+                </div>
+
+
+                <div class="filter-grid">
+
+                    <div class="filter-item">
+
+                        <label for="rental-area">
+                            地区
+                        </label>
+
+                    <select id="rental-area">
+
+                        <option value="all">
+                            すべて
+                        </option>
+
+                        <option value="名瀬">
+                            名瀬地区
+                        </option>
+
+                        <option value="笠利">
+                            笠利地区・空港周辺
+                        </option>
+
+                        <option value="住用">
+                            住用地区
+                        </option>
+
+                    </select>
+
+                    </div>
+
+
+
+                    <div class="filter-item">
+
+                        <button id="rental-reset">
+                            検索条件をリセット
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        <p id="rental-count"></p>
+
+        <div id="rental-list" class="card-container"></div>
+
+
+        <p class="note">
+
+            ※ 掲載店舗は奄美市内の一部の店舗です。
+            営業時間や料金などは変更される場合があります。
+            最新の情報は各店舗の公式サイトをご確認ください。
+
+        </p>
+
+        </section>
+
+
+
+        <section>
+
+            <a href="index.html" class="button">
+                ホームに戻る
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p class="footer-title">奄美市観光ナビ</p>
+
+        <p>
+            本サイトは大学の授業課題として制作したものであり、
+            奄美市の公式観光サイトではありません。
+        </p>
+
+        <p>
+            最新の交通情報は各交通事業者の公式サイトをご確認ください。
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
